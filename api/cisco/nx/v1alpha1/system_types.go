@@ -68,6 +68,7 @@ type SystemSpec struct {
 	DHCP DHCP `json:"dhcp,omitzero"`
 
 	// SyslogTimestampFormat sets the granularity of timestamps in syslog messages.
+	// +optional
 	// +kubebuilder:default=seconds
 	SyslogTimestampFormat SyslogTimestampFormat `json:"syslogTimestampFormat"`
 }
