@@ -3595,7 +3595,7 @@ func (p *Provider) EnsureSystemSettings(ctx context.Context, s *nxv1alpha1.Syste
 
 	sys := new(SystemJumboMTU)
 	*sys = SystemJumboMTU(s.Spec.JumboMTU)
-	ts := &SyslogTimestamp{Format: string(s.Spec.SyslogTimestampFormat)}
+	ts := &SyslogTimestamp{Format: timestampFormatFrom(s.Spec.Syslog.TimestampFormat)}
 	sb.Patch(long, res, sys, ts)
 
 	// The override leaf lives under the dhcp feature tree, which only exists while the
